@@ -1,93 +1,325 @@
-# blockchain-cert-verification
+# Blockchain Academic Certificate Verification System
 
+A decentralized system for issuing and verifying academic certificates using blockchain technology.
+This project uses **Ethereum smart contracts**, **IPFS for storage**, and a **React frontend** to ensure certificates cannot be forged or altered.
 
+---
 
-## Getting started
+# Project Overview
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Traditional academic certificates can be easily forged or manipulated. This system solves that problem by storing the **cryptographic hash of certificates on the blockchain**, allowing employers and institutions to verify certificates securely.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Key Idea
 
-## Add your files
+* The **certificate file** is stored on **IPFS**
+* The **certificate hash** is stored on the **Ethereum blockchain**
+* Anyone can verify the certificate authenticity using the hash or QR code
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+---
+
+# System Architecture
+
+Actors:
+
+* **University (Issuer)** – issues certificates
+* **Student (Holder)** – receives certificate
+* **Employer (Verifier)** – verifies certificate authenticity
+
+Architecture Flow:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/personal.kh/blockchain-cert-verification.git
-git branch -M main
-git push -uf origin main
+React Frontend
+        ↓
+Node.js Backend
+        ↓
+IPFS (store certificate file)
+        ↓
+Ethereum Smart Contract (store certificate hash)
+        ↓
+MetaMask Wallet
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/personal.kh/blockchain-cert-verification/-/settings/integrations)
+# Technology Stack
 
-## Collaborate with your team
+Frontend:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+* React (Vite)
+* Ethers.js
 
-## Test and Deploy
+Backend:
 
-Use the built-in continuous integration in GitLab.
+* Node.js
+* Express.js
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+Blockchain:
 
-***
+* Solidity
+* Hardhat
+* Ethereum Local Network
 
-# Editing this README
+Storage:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+* IPFS (Docker)
 
-## Suggestions for a good README
+Wallet:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+* MetaMask
 
-## Name
-Choose a self-explaining name for your project.
+---
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+# Project Structure
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```
+blockchain-cert-verification-react-ipfs
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+├── contracts
+│   └── CertificateRegistry.sol
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+├── scripts
+│   └── deploy.js
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+├── backend
+│   └── server.js
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+├── frontend-react
+│   ├── src
+│   │   └── App.jsx
+│   └── index.html
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+├── uploads
+│   └── test-certificate.pdf
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+├── .env
+├── package.json
+└── README.md
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Prerequisites
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Install the following software before running the project:
 
-## License
-For open source projects, say how it is licensed.
+* Node.js
+* Docker
+* MetaMask Browser Extension
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---
+
+# Installation
+
+Clone the project and install dependencies.
+
+```bash
+git clone <repository-url>
+cd blockchain-cert-verification-react-ipfs
+npm install
+npm install kubo-rpc-client
+```
+
+Install frontend dependencies:
+
+```bash
+cd frontend-react
+npm install
+```
+
+---
+
+# Environment Configuration
+
+Create a `.env` file in the project root:
+
+```
+PORT=3001
+FRONTEND_BASE_URL=http://localhost:5173
+IPFS_API_URL=http://127.0.0.1:5001
+IPFS_GATEWAY_URL=http://127.0.0.1:8080/ipfs
+SEPOLIA_RPC_URL=
+PRIVATE_KEY=
+```
+
+For the local demo, **Sepolia is not required**.
+
+---
+
+# Running the Project
+
+Follow the steps below in order.
+
+---
+
+## 1 Start IPFS with Docker
+
+Run:
+
+```
+docker run -d --name ipfs -p 4001:4001 -p 5001:5001 -p 8080:8080 ipfs/kubo:v0.40.0
+
+or: docker run -d --name ipfs -p 4001:4001 -p 4001:4001/udp -p 127.0.0.1:5001:5001 -p 127.0.0.1:8080:8080 ipfs/kubo:v0.40.1
+```
+
+Verify IPFS Web UI:
+
+```
+http://127.0.0.1:5001/webui
+```
+
+---
+
+## 2 Start Local Blockchain
+
+Run Hardhat node:
+
+```
+npx hardhat node
+```
+
+This starts a local Ethereum blockchain at:
+
+```
+http://127.0.0.1:8545
+```
+
+---
+
+## 3 Add Hardhat Network to MetaMask
+
+Network Name:
+
+```
+Hardhat Local
+```
+
+RPC URL:
+
+```
+http://127.0.0.1:8545
+```
+
+Chain ID:
+
+```
+31337
+```
+
+Currency Symbol:
+
+```
+ETH
+```
+
+---
+
+## 4 Import Hardhat Account
+
+Copy one private key shown in the Hardhat terminal and import it into MetaMask.
+
+This account will have **10,000 test ETH**.
+
+---
+
+## 5 Compile Smart Contract
+
+Run:
+
+```
+npx hardhat compile
+```
+
+---
+
+## 6 Deploy Smart Contract
+
+Run:
+
+```
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+Example output:
+
+```
+CertificateRegistry deployed to:
+0x123456789...
+```
+
+Save the contract address.
+
+---
+
+## 7 Start Backend Server
+
+Run:
+
+```
+npm run server
+```
+
+Backend runs on:
+
+```
+http://localhost:3001
+```
+
+---
+
+## 8 Start React Frontend
+
+Run:
+
+```
+cd frontend-react
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:5173
+```
+
+---
+
+# Testing the System
+
+1. Connect MetaMask wallet
+2. Upload a certificate file
+3. Certificate is uploaded to IPFS
+4. Hash is stored in blockchain
+5. QR code generated
+6. Employer verifies certificate using blockchain data
+
+---
+
+# Features
+
+* Secure certificate issuance
+* Blockchain-based verification
+* IPFS decentralized storage
+* QR code verification
+* MetaMask wallet integration
+
+---
+
+# Example Use Case
+
+University issues certificate → Student receives certificate → Employer verifies certificate authenticity via blockchain.
+
+---
+
+# Future Improvements
+
+* Deploy on Ethereum Sepolia testnet
+* Add user authentication
+* Add university admin dashboard
+* Mobile verification app
+* Integration with university databases
+
+---
+
+# License
+
+This project is for educational and research purposes.
