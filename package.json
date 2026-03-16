@@ -1,0 +1,45 @@
+{
+  "name": "blockchain-academic-certificate-verification-react-ipfs",
+  "version": "2.0.0",
+  "description": "Academic certificate verification using Ethereum, React, smart contracts, IPFS, off-chain file storage, and QR code.",
+  "main": "backend/server.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "server": "node backend/server.js",
+    "react:install": "npm --prefix frontend-react install",
+    "react:dev": "npm --prefix frontend-react run dev",
+    "react:build": "npm --prefix frontend-react run build",
+    "dev": "concurrently \"npm run server\" \"npm run react:dev\"",
+    "issue:local": "node scripts/issueLocal.js",
+    "verify:local": "node scripts/verifyLocal.js"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "certificate",
+    "verification",
+    "react",
+    "ipfs",
+    "hardhat"
+  ],
+  "author": "OpenAI",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.10"
+  },
+  "dependencies": {
+    "concurrently": "^9.0.1",
+    "cors": "^2.8.5",
+    "ethers": "^6.13.2",
+    "express": "^4.19.2",
+    "ipfs-http-client": "^60.0.1",
+    "kubo-rpc-client": "^6.1.0",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.4"
+  }
+}
